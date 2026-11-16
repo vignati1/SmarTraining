@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="spEsercizi" type="id">spEsercizi</item>
+    <item name="etSerie" type="id">etSerie</item>
+    <item name="etRipetizioni" type="id">etRipetizioni</item>
+    <item name="etPeso" type="id">etPeso</item>
+    <item name="etRecupero" type="id">etRecupero</item>
+    <item name="tvTimer" type="id">tvTimer</item>
+    <item name="btnRecupero" type="id">btnRecupero</item>
+    <item name="btnSalva" type="id">btnSalva</item>
+</resources>

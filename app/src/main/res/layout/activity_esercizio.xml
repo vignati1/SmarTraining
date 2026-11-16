@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/esercizio" />
+
+    <Spinner
+        android:id="@+id/spEsercizi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <EditText
+        android:id="@+id/etSerie"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/serie"
+        android:inputType="number" />
+
+    <EditText
+        android:id="@+id/etRipetizioni"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/ripetizioni"
+        android:inputType="number" />
+
+    <EditText
+        android:id="@+id/etPeso"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/peso_kg"
+        android:inputType="number" />
+
+    <EditText
+        android:id="@+id/etRecupero"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/recupero_secondi"
+        android:text="@string/_90"
+        android:inputType="number" />
+
+    <TextView
+        android:id="@+id/tvTimer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="16dp"
+        android:text="@string/recupero"
+        android:textSize="24sp" />
+
+    <Button
+        android:id="@+id/btnRecupero"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/avvia_recupero" />
+
+    <Button
+        android:id="@+id/btnSalva"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/salva_esercizio" />
+</LinearLayout>

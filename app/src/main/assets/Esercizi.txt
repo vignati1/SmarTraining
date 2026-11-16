@@ -1,0 +1,10 @@
+Panca piana;Petto
+Croci con manubri;Petto
+Squat;Gambe
+Leg press;Gambe
+Stacco da terra;Schiena
+Lat machine;Schiena
+Military press;Spalle
+Alzate laterali;Spalle
+Curl con manubri;Bicipiti
+French press;Tricipiti

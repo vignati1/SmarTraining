@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">SmarTraining</string>
+    <string name="esercizio">Esercizio</string>
+    <string name="serie">Serie</string>
+    <string name="ripetizioni">Ripetizioni</string>
+    <string name="peso_kg">Peso (kg)</string>
+    <string name="recupero_secondi">Recupero (secondi)</string>
+    <string name="_90">90</string>
+    <string name="recupero">Recupero: --</string>
+    <string name="avvia_recupero">Avvia recupero</string>
+    <string name="salva_esercizio">Salva esercizio</string>
+</resources>
