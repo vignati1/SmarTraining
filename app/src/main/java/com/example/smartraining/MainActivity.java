@@ -71,18 +71,26 @@ public class MainActivity extends AppCompatActivity {
             BufferedReader br = new BufferedReader(new InputStreamReader(fis));
             String riga = br.readLine();
             while (riga != null) {
-                StringTokenizer st = new StringTokenizer(riga, ";");
-                String data = st.nextToken();
-                String inizio = st.nextToken();
-                String fine = st.nextToken();
-                String elenco = st.nextToken();
+                if (!riga.trim().isEmpty()) {
+                    String[] parti = riga.split(";", -1);
+                    if (parti.length >= 4) {
+                        String data = parti[0];
+                        String inizio = parti[1];
+                        String fine = parti[2];
+                        String elenco = parti[3];
 
-                String voce = data + "   " + inizio + " - " + fine;
-                StringTokenizer se = new StringTokenizer(elenco, "|");
-                while (se.hasMoreTokens()) {
-                    voce = voce + "\n• " + se.nextToken();
+                        StringBuilder voce = new StringBuilder(data + "   " + inizio + " - " + fine);
+                        if (!elenco.isEmpty()) {
+                            String[] elementi = elenco.split("\\|");
+                            for (String elem : elementi) {
+                                if (!elem.isEmpty()) {
+                                    voce.append("\n• ").append(elem);
+                                }
+                            }
+                        }
+                        righe.add(0, voce.toString());
+                    }
                 }
-                righe.add(0, voce);
                 riga = br.readLine();
             }
             br.close();
@@ -93,7 +101,7 @@ public class MainActivity extends AppCompatActivity {
         }
         adapter.notifyDataSetChanged();
 
-        if (righe.size() == 0) {
+        if (righe.isEmpty()) {
             tvVuoto.setVisibility(View.VISIBLE);
         } else {
             tvVuoto.setVisibility(View.GONE);

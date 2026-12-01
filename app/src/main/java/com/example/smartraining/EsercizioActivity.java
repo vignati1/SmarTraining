@@ -55,67 +55,80 @@ public class EsercizioActivity extends AppCompatActivity {
     }
 
     void caricaEsercizi() {
-        ArrayList<String> nomi = new ArrayList<String>();
+        ArrayList<String> nomi = new ArrayList<>();
         try {
-            InputStream is = getAssets().open("esercizi.txt");
+            InputStream is = getAssets().open("Esercizi.txt");
             BufferedReader br = new BufferedReader(new InputStreamReader(is));
             String riga = br.readLine();
             while (riga != null) {
-                StringTokenizer st = new StringTokenizer(riga, ";");
-                String nome = st.nextToken();
-                nomi.add(nome);
+                if (!riga.trim().isEmpty()) {
+                    String[] parti = riga.split(";");
+                    if (parti.length > 0) {
+                        nomi.add(parti[0].trim());
+                    }
+                }
                 riga = br.readLine();
             }
             br.close();
         } catch (IOException e) {
             e.printStackTrace();
         }
-        ArrayAdapter<String> adapter = new ArrayAdapter<String>(
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, android.R.layout.simple_spinner_item, nomi);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spEsercizi.setAdapter(adapter);
     }
 
     void avviaRecupero() {
-        String testo = etRecupero.getText().toString();
-        if (testo.length() == 0) {
+        String testo = etRecupero.getText().toString().trim();
+        if (testo.isEmpty()) {
             Toast.makeText(this, "Inserisci il tempo di recupero", Toast.LENGTH_SHORT).show();
         } else {
-            int secondi = Integer.parseInt(testo);
-            if (timer != null) {
-                timer.cancel();
+            try {
+                int secondi = Integer.parseInt(testo);
+                if (timer != null) {
+                    timer.cancel();
+                }
+                timer = new CountDownTimer(secondi * 1000L, 1000) {
+                    public void onTick(long millis) {
+                        tvTimer.setText("Recupero: " + (millis / 1000) + " s");
+                    }
+                    public void onFinish() {
+                        tvTimer.setText("Via con la prossima serie!");
+                    }
+                };
+                timer.start();
+            } catch (NumberFormatException e) {
+                Toast.makeText(this, "Tempo di recupero non valido", Toast.LENGTH_SHORT).show();
             }
-            timer = new CountDownTimer(secondi * 1000L, 1000) {
-                public void onTick(long millis) {
-                    tvTimer.setText("Recupero: " + (millis / 1000) + " s");
-                }
-                public void onFinish() {
-                    tvTimer.setText("Via con la prossima serie!");
-                }
-            };
-            timer.start();
         }
     }
 
     void salvaEsercizio() {
-        String sSerie = etSerie.getText().toString();
-        String sRip = etRipetizioni.getText().toString();
-        String sPeso = etPeso.getText().toString();
-        String sRec = etRecupero.getText().toString();
+        String sSerie = etSerie.getText().toString().trim();
+        String sRip = etRipetizioni.getText().toString().trim();
+        String sPeso = etPeso.getText().toString().trim();
+        String sRec = etRecupero.getText().toString().trim();
 
-        if (sSerie.length() == 0 || sRip.length() == 0 || sPeso.length() == 0 || sRec.length() == 0) {
+        if (sSerie.isEmpty() || sRip.isEmpty() || sPeso.isEmpty() || sRec.isEmpty()) {
             Toast.makeText(this, "Compila tutti i campi", Toast.LENGTH_SHORT).show();
+        } else if (spEsercizi.getSelectedItem() == null) {
+            Toast.makeText(this, "Seleziona un esercizio", Toast.LENGTH_SHORT).show();
         } else {
-            String nome = spEsercizi.getSelectedItem().toString();
-            int serie = Integer.parseInt(sSerie);
-            int rip = Integer.parseInt(sRip);
-            int peso = Integer.parseInt(sPeso);
-            int rec = Integer.parseInt(sRec);
+            try {
+                String nome = spEsercizi.getSelectedItem().toString();
+                int serie = Integer.parseInt(sSerie);
+                int rip = Integer.parseInt(sRip);
+                int peso = Integer.parseInt(sPeso);
+                int rec = Integer.parseInt(sRec);
 
-            EsercizioSvolto e = new EsercizioSvolto(nome, serie, rip, peso, rec);
-            Dati.esercizi.add(e);
-            Toast.makeText(this, "Esercizio salvato", Toast.LENGTH_SHORT).show();
-            finish();
+                EsercizioSvolto e = new EsercizioSvolto(nome, serie, rip, peso, rec);
+                Dati.esercizi.add(e);
+                Toast.makeText(this, "Esercizio salvato", Toast.LENGTH_SHORT).show();
+                finish();
+            } catch (NumberFormatException e) {
+                Toast.makeText(this, "Inserisci valori numerici validi", Toast.LENGTH_SHORT).show();
+            }
         }
     }
 
