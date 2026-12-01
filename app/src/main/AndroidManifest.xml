@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SmarTraining">
         <activity
+            android:name=".allenamentoActivity"
+            android:exported="false" />
+        <activity
             android:name=".EsercizioActivity"
             android:exported="false" />
         <activity

@@ -9,4 +9,13 @@
     <string name="recupero">Recupero: --</string>
     <string name="avvia_recupero">Avvia recupero</string>
     <string name="salva_esercizio">Salva esercizio</string>
+    <string name="allenamento">Allenamento</string>
+    <string name="lassoTempo">Inizio: -- Fine: --</string>
+    <string name="inizia">Inizia</string>
+    <string name="termina">Termina</string>
+    <string name="esercizi_svolti">Esercizi svolti:</string>
+    <string name="aggiungi_esercizio">+ Aggiungi esercizio</string>
+    <string name="allenamenti">I miei allenamenti</string>
+    <string name="no_allenamento">Nessun allenamento salvato</string>
+    <string name="nuovo_allenamento">+ Nuovo allenamento</string>
 </resources>
